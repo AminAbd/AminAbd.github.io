@@ -1,0 +1,27 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`CV | ${SITE_TITLE}`} description="Curriculum vitae of Ameen Abdelmutalab." />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>CV</h1>
+			<p><a href="/Ameen_Abdelmutalab_CV.pdf" download>Download my CV (PDF)</a></p>
+			<iframe
+				src="/Ameen_Abdelmutalab_CV.pdf"
+				title="Ameen Abdelmutalab CV"
+				width="100%"
+				height="900"
+			></iframe>
+		</main>
+		<Footer />
+	</body>
+</html>

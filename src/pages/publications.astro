@@ -1,0 +1,39 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+// Add your publications here. Each entry: title, venue, year, and a link.
+const publications: { title: string; venue: string; year: number; url: string }[] = [];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead
+			title={`Publications | ${SITE_TITLE}`}
+			description="Publications by Ameen Abdelmutalab."
+		/>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Publications</h1>
+			{
+				publications.length === 0 ? (
+					<p>Coming soon.</p>
+				) : (
+					<ul>
+						{publications.map((p) => (
+							<li>
+								<a href={p.url}>{p.title}</a>, {p.venue}, {p.year}
+							</li>
+						))}
+					</ul>
+				)
+			}
+		</main>
+		<Footer />
+	</body>
+</html>
